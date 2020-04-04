@@ -81,7 +81,7 @@ How do I make my variables reactive?
 
 How do I write multiple expressions in one cell?
 
-> 
+> You can use a `let ... end` block or a `begin ... end` block to wrap multiple expressions into one.
 
 <br >
 
