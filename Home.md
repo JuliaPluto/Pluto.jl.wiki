@@ -54,7 +54,7 @@ What are the keyboard shortcuts?
 > 
 > `Shift+Enter` - run cell and add cell below
 > 
-> `Ctrl+Delete` - delete cell
+> `Ctrl+Shift+Delete` - delete cell
 >
 > `Tab` - show autocomplete
 > 
