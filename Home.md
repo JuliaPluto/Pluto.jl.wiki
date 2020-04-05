@@ -131,7 +131,7 @@ How can I modify a variable in a different cell?
 > 
 > For example, if you have four cells: `"I have $(n) pets"`, `n += 3`, `n *= 2` and `n = 0`, what is supposed to happen?
 > 
-> Try to write all assignments in one cell, using a `begin ... end` or a `let ... end` block, or renaming you variables. The example above would become: 
+> Try to write all assignments in one cell, using a `begin ... end` or a `let ... end` block, or try renaming you variables. The example above would become: 
 
 ```julia
 "I have $(n_today) pets"
