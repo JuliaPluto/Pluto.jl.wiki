@@ -9,7 +9,7 @@ How is Pluto.jl different from Jupyter?
 
 <br >
 
-What's the deal with reactivity?
+What's the deal with **reactivity**?
 > You use cells to define variables and functions to be used later. In a **reactive** notebook, changing a variable or function will _automagically_ re-evaluate all other cells that use it. _Just like a speadsheet editor!_ See [this gif](https://github.com/fonsp/Pluto.jl/raw/master/demo/plutodemo.gif) for a demo.
 > 
 > Programming is hard sometimes. Even more so when you need to keep track not only of your code, but also of your session's hidden state. Pluto gives you confidence that the code you see exactly matches the variables you're working with, eliminating bugs before you even knew you had them.
@@ -21,35 +21,35 @@ Will all cells be re-evaluated when I change something?
 
 <br >
 
-Will my code be slower?
+Will my code be **slower**?
 > Nope - Pluto.jl analyses your code, and then executes the code **without modifications**. Variables and functions are not wrapped in special objects. After analysis, your code will run on its own.
 
 <br >
 
-Can I use `Plots`!
+Can I use **`Plots`**!
 > Yes you can! All plotting back-ends should work right away. 
 
 <br >
 
-Can I use `[my favourite package]`?
-> Yes you can! Your code is evaluated as-is, so if it works in the REPL or in Jupyter, it will work in Pluto.jl. 
+Can I use **`[my favourite package]`**?
+> Yes you can! (Probably!) Your code is evaluated as-is, so if it works in the REPL or in Jupyter, it will work in Pluto.jl. The only exceptions are packages that are made specifically for the REPL or Jupyter.
 > 
 > Calls to external functions are not tracked by the reactivity fairies.
 
 <br >
 
 ## 💻 UI
-How do I save my notebook?
+How do I **save** my notebook?
 > Your notebook is auto-saved every time that you run a cell. Keep in mind that changes to a cell's code _are not saved until you run that cell_.
 
 <br >
 
-Can I open multiple notebooks at the same time?
+Can I open **multiple notebooks** at the same time?
 > Yes! Click on the Pluto.jl logo to go back to the welcome screen. You can use your browser tabs to see multiple notebooks simultaneously.
 
 <br >
 
-What are the keyboard shortcuts?
+What are the **keyboard shortcuts**?
 > `Ctrl+Enter` - run cell
 > 
 > `Shift+Enter` - run cell and add cell below
@@ -62,12 +62,13 @@ What are the keyboard shortcuts?
 
 <br >
 
-How can I export to PDF?
+How can I **export to PDF**?
 > You can use your browser's **print** function to generate a PDF (`Ctrl+P`). Pluto will hide all UI elements in print mode.
 
 <br >
-How can I export to a Julia script?
-> Your notebook file _is_ a Julia script. The funky looking comments inside the file are used by Pluto to know which code belongs to which cell, and how cells should be ordered. 
+
+How can I **export to a Julia script**?
+> Your notebook file _is_ a Julia script. The funky looking comments inside the file are used by Pluto to know which code belongs to which cell, and how cells should be ordered. Notebooks are autosaved.
 
 <br >
 
@@ -79,13 +80,13 @@ How do I make my variables reactive?
 
 <br >
 
-How do I write multiple expressions in one cell?
+How do I write **multiple expressions** in one cell?
 
 > You can use a `let ... end` block or a `begin ... end` block to wrap multiple expressions into one.
 
 <br >
 
-I used `print` and `display` but nothing is happening! Help!
+I used **`print` and `display`** but nothing is happening! Help!
 > These functions will still write **to the console** where you started Pluto. To display things in Pluto.jl, you simply **output the value you want to show**.
 >
 > For example, instead of 
@@ -125,7 +126,7 @@ end
 
 <br >
 
-How can I modify a variable in a different cell?
+How can I **modify a variable** in a different cell?
 
 > Variables can only be **assigned** and **modified** in a single cell. This is what makes reactivity possible:
 > 
