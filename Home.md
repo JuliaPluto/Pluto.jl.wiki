@@ -161,6 +161,12 @@ How can I write different methods/specialisations for a function?
 > You need to put all definitions in one cell, using a `begin ... end` block.
 
 
+<br >
+
+Can I use **`@async`** to update values reactively on demand?
+> Unfortunately not. Pluto.jl uses _static code analysis_ to determine which cells to run next — it does _not_ use wrappers or a polling mechanism to watch variables in real-time. However, the **`@bind` macro** might be able to do what you want! Have a look at the Interactivity sample inside Pluto. Feel free to open a GitHub issue if this doesn't suit your needs.
+
+
 ## 🙋 Other questions - let us know!
 
 If you see something strange or if you have trouble using Pluto, let us know by [opening a Github Issue](https://github.com/fonsp/Pluto.jl/issues). With your help, we can make Pluto work for everyone 🌈
