@@ -62,13 +62,19 @@ What are the **keyboard shortcuts**?
 
 <br >
 
-How can I **export to PDF**?
-> You can use your browser's **print** function to generate a PDF (`Ctrl+P`). Pluto will hide all UI elements in print mode.
+What are the **export formats**?
+
+> Pluto currently supports:
+> - **PDF** - You can use your browser's **print** function to generate a PDF (`Ctrl+P`). Pluto will hide all UI elements in print mode.
+> - **Julia** - Your notebook file _is_ a Julia script. The funky looking comments inside the file are used by Pluto to know which code belongs to which cell, and how cells should be ordered. Notebooks are saved every time you run a cell.
+> - **HTML** - (_partial support_) Right click on the page and select "Save Page As..." or "Save As...". _Styles might not get exported correctly._
 
 <br >
 
-How can I **export to a Julia script**?
-> Your notebook file _is_ a Julia script. The funky looking comments inside the file are used by Pluto to know which code belongs to which cell, and how cells should be ordered. Notebooks are autosaved.
+Can I export a notebook with `@bind` as a **standalone interactive document**?
+> No. Your notebook runs _Julia code_ in response to interactivity, and therefore needs a connected Julia process to work. For creating interactive web visualisations, we recommend [observablehq.com](observablehq.com). You can try to export your Julia model into a static dataset with precomputed results, and access it from JavaScript. If this is not possible, you can rent a VPS and use one of the Julia web frameworks.
+>
+> _We might do something cool in this area at some point. Get in touch if you want to collaborate!_
 
 <br >
 
