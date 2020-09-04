@@ -20,7 +20,7 @@ What are the **keyboard shortcuts**?
 > 
 > `Ctrl+Shift+?` - show keyboard shortcuts
 >
-> The full list is [here](https://github.com/fonsp/Pluto.jl/issues/65)
+> The full list is [here](https://github.com/fonsp/Pluto.jl/issues/65#issue-595782206)
 >
 <br >
 
@@ -36,7 +36,7 @@ You can find all options by clicking the Export button <img src="https://cdn.jsd
 <br >
 
 Can I export a notebook with `@bind` as a **standalone interactive document**?
-> No. (Not yet...) Your notebook runs *Julia code* in response to interactivity, and therefore needs a connected Julia process to work. For creating interactive web visualisations, we recommend [observablehq.com](observablehq.com). You can try to export your Julia model into a static dataset with precomputed results, and access it from JavaScript. If this is not possible, you can rent a VPS and use one of the Julia web frameworks.
+> No. (Not yet...) Your notebook runs *Julia code* in response to interactivity, and therefore needs a connected Julia process to work. For creating interactive web visualisations, we recommend [observablehq.com](https://observablehq.com). You can try to export your Julia model into a static dataset with precomputed results, and access it from JavaScript. If this is not possible, you can rent a VPS and use one of the Julia web frameworks.
 >
 > _1-click online exports is one of our main long-term goals. Get in touch if you want to collaborate!_
 
