@@ -11,7 +11,7 @@ Welcome to the Pluto.jl FAQ!
 
 <br >
 
-## [🙋 Other questions - let us know!](#-other-questions---let-us-know)
+## 🙋 Other questions - let us know!
 
 If you see something strange or if you have trouble using Pluto, let us know by [opening a Github Issue](https://github.com/fonsp/Pluto.jl/issues). With your help, we can make Pluto work for everyone 🌈
 
