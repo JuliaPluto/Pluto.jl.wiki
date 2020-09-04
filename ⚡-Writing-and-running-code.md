@@ -1,5 +1,3 @@
-## ⚡ Writing and running code
-
 How do I make my variables reactive?
 
 > All global variables are automatically reactive!
