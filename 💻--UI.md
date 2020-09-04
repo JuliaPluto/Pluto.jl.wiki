@@ -1,4 +1,4 @@
-## 💻 UI
+
 How do I **save** my notebook?
 > Your notebook is auto-saved every time that you run a cell. Keep in mind that changes to a cell's code _are not saved until you run that cell_.
 
