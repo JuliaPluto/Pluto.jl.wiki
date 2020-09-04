@@ -1,5 +1,4 @@
 
-## 💡 Choosing Pluto.jl
 How is Pluto.jl different from Jupyter?
 > Pluto.jl was built from the ground up to be a fresh new notebook system, written in Julia. The main differences are that Pluto noteboks are **reactive**, and that your notebooks are stored as **executable `.jl` files**. 
 
