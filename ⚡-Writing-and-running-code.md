@@ -6,7 +6,7 @@ How do I make my variables reactive?
 
 How do I write **multiple expressions** in one cell?
 
-> You can use a [`let ... end` block](https://docs.julialang.org/en/v1/base/base/#let) or a [`begin ... end` block](https://docs.julialang.org/en/v1/base/base/#begin) to wrap multiple expressions into one.
+> You can use a [`let ... end` block](https://docs.julialang.org/en/v1/base/base/#let) or a [`begin ... end` block](https://docs.julialang.org/en/v1/base/base/#begin) to wrap multiple expressions into one. But you probably want to create multiple smaller cells instead! It makes reactivity much more useful.
 
 <br >
 
