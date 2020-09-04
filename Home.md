@@ -1,1 +1,20 @@
-Have a look at the [Frequently Asked Questions](https://www.notion.so/3ce1c1cff62f4f97815891cdaa3daa7d?v=b5824fb6bc804d2c90d34c4d49a1c295)!
+# _Frequently Asked Questions_
+
+Welcome to the Pluto.jl FAQ!
+
+<br >
+
+- [💡 Choosing Pluto.jl](#-choosing-plutojl)
+- [💻 UI](#-ui)
+- [⚡ Writing and running code](#-writing-and-running-code)
+- [🚀 Helping with Development](https://github.com/fonsp/Pluto.jl/blob/master/dev_instructions.md)
+
+<br >
+
+## [🙋 Other questions - let us know!](#-other-questions---let-us-know)
+
+If you see something strange or if you have trouble using Pluto, let us know by [opening a Github Issue](https://github.com/fonsp/Pluto.jl/issues). With your help, we can make Pluto work for everyone 🌈
+
+If you want to quickly share your thoughts, use the quick and easy **feedback form** on the bottom of your Pluto notebook. You have the option to leave your email address, or to do this anonymously.
+
+![feedback form screenshot](https://user-images.githubusercontent.com/6933510/78135402-22d02d80-7422-11ea-900f-a8b01bdbd8d3.png)
