@@ -7,7 +7,7 @@ Welcome to the Pluto.jl FAQ!
 - [💡 Choosing Pluto.jl](https://github.com/fonsp/Pluto.jl/wiki/%F0%9F%92%A1-Choosing-Pluto.jl)
 - [💻 UI](https://github.com/fonsp/Pluto.jl/wiki/%F0%9F%92%BB--UI)
 - [⚡ Writing and running code](https://github.com/fonsp/Pluto.jl/wiki/%E2%9A%A1-Writing-and-running-code)
-- [🚀 Helping with Development](https://github.com/fonsp/Pluto.jl/blob/master/dev_instructions.md)
+- [🚀 Helping with Development](https://github.com/fonsp/Pluto.jl/blob/master/CONTRIBUTING.md)
 
 <br >
 
