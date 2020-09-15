@@ -29,8 +29,9 @@ Can I use **`Plots`**!
 <br >
 
 Can I use **`[my favourite package]`**?
-> Yes you can! (Probably!) Your code is evaluated as-is, so if it works in the REPL or in Jupyter, it will work in Pluto.jl. The only exceptions are packages that are made specifically for the REPL or Jupyter.
-> 
-> Calls to external functions are not tracked by the reactivity fairies.
+> Yes you can! (Probably!) Your code is evaluated as-is, so if it works in the REPL or in Jupyter, it will work in Pluto.jl. There are some exceptions:
+> - packages that are made specifically for the REPL or Jupyter
+> - `Distributed`, and packages that use it ([#300](https://github.com/fonsp/Pluto.jl/issues/300))
+> - packages that use lots of macros to create their own syntax ([#196](https://github.com/fonsp/Pluto.jl/issues/196))
 
 <br >
