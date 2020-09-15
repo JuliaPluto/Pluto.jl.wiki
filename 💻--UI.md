@@ -36,7 +36,7 @@ You can find all options by clicking the Export button <img src="https://cdn.jsd
 <br >
 
 Can I export a notebook with `@bind` as a **standalone interactive document**?
-> No. (Not yet...) Your notebook runs *Julia code* in response to interactivity, and therefore needs a connected Julia process to work. For creating interactive web visualisations, we recommend [observablehq.com](https://observablehq.com). You can try to export your Julia model into a static dataset with precomputed results, and access it from JavaScript. If this is not possible, you can rent a VPS and use one of the Julia web frameworks.
+> **Yes!** Put your notebook file on GitHub, on GitHub Gist or anywhere else on the web, and make sure that you use `Pkg` inside the notebook to get dependencies. Next, go to [pluto-on-binder.glitch.me/](https://pluto-on-binder.glitch.me/) to **generate an interactive link**.
 >
 > _1-click online exports is one of our main long-term goals. Get in touch if you want to collaborate!_
 
