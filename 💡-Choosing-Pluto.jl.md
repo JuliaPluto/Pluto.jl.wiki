@@ -26,6 +26,11 @@ Will my code be **slower**?
 Can I use **`Plots`**!
 > Yes you can! All plotting back-ends should work right away. 
 
+
+<br >
+
+How to use multiple threads in Pluto.jl? `nthreads()` says 1 somehow
+> You can, but you need to set `JULIA_NUM_THREADS` environment variable as described in the [documentation](https://docs.julialang.org/en/v1/manual/environment-variables/#JULIA_NUM_THREADS) for the `worker` spawned by Pluto.jl to pick up.
 <br >
 
 Can I use **`[my favourite package]`**?
