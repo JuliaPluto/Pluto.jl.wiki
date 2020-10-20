@@ -13,8 +13,6 @@ What are the **keyboard shortcuts**?
 > `Ctrl+Enter` - run cell
 > 
 > `Shift+Enter` - run cell and add cell below
-> 
-> `Ctrl+Shift+Delete` - delete cell
 >
 > `Tab` - show autocomplete
 > 
