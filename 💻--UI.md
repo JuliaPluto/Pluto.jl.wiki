@@ -10,13 +10,13 @@ Can I open **multiple notebooks** at the same time?
 <br >
 
 What are the **keyboard shortcuts**?
-> `Ctrl+Enter` - run cell
+> `Shift+Enter` - run cell
 > 
-> `Shift+Enter` - run cell and add cell below
+> `Ctrl+Enter` - run cell and add cell below
 >
 > `Tab` - show autocomplete
 > 
-> `Ctrl+Shift+?` - show keyboard shortcuts
+> `F1` - show keyboard shortcuts
 >
 > The full list is [here](https://github.com/fonsp/Pluto.jl/issues/65#issue-595782206)
 >
