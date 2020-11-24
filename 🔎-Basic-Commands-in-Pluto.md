@@ -8,11 +8,11 @@ Open julia in your terminal and type :
 
 The pluto homepage/main-menu opens up in your default browser.
 
-<img src="https://user-images.githubusercontent.com/55111154/100131264-d3a3a500-2ea9-11eb-9bc1-c91ff6cb9d55.gif" height = 600/>
+<img src="https://user-images.githubusercontent.com/55111154/100131264-d3a3a500-2ea9-11eb-9bc1-c91ff6cb9d55.gif" height = 500/>
 
 ## 2. Creating a new notebook
 
-<img src="https://user-images.githubusercontent.com/55111154/100132598-a6f08d00-2eab-11eb-9907-5510dd132ad9.gif" height = 600/>
+<img src="https://user-images.githubusercontent.com/55111154/100132598-a6f08d00-2eab-11eb-9907-5510dd132ad9.gif" height = 500/>
 
 ## 3. Adding a cell
 
@@ -70,22 +70,22 @@ Pluto notebooks are stored in the temporary folder of your PC i.e. files are del
 your PC. So you need to save our file by choosing directory and file name from the text box at the top of
 the notebook.
 
-<img src="https://user-images.githubusercontent.com/55111154/100132839-00f15280-2eac-11eb-9296-40218f2c854b.gif" height = 600>
+<img src="https://user-images.githubusercontent.com/55111154/100132839-00f15280-2eac-11eb-9296-40218f2c854b.gif" height = 500>
 
 ## 10. Main Menu
 
 To go from a current notebook to the pluto main menu, click on the Pluto icon at the top of the notebook.
 
-<img src="https://user-images.githubusercontent.com/55111154/100132152-039f7800-2eab-11eb-9e5a-f1ed6edbc3e4.gif" height = 600>
+<img src="https://user-images.githubusercontent.com/55111154/100132152-039f7800-2eab-11eb-9e5a-f1ed6edbc3e4.gif" height = 500>
 
 ## 11. Close Notebook
 
 To close a notebook, return to the the main menu and click on the ❌ next to the notebook you want to close.
 
-<img src="https://user-images.githubusercontent.com/55111154/100132272-2df13580-2eab-11eb-8bbe-4ca1fb630a0e.gif" height = 600>
+<img src="https://user-images.githubusercontent.com/55111154/100132272-2df13580-2eab-11eb-8bbe-4ca1fb630a0e.gif" height = 500>
 
 ## 12. Close Pluto
 
 Return to the terminal and press Ctrl+C.
 
-<img src="https://user-images.githubusercontent.com/55111154/100131216-c5ee1f80-2ea9-11eb-9ef5-40801ec7dfb8.gif" height = 500 >
+<img src="https://user-images.githubusercontent.com/55111154/100131216-c5ee1f80-2ea9-11eb-9ef5-40801ec7dfb8.gif" height = 400 >
