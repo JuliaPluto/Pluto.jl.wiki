@@ -47,6 +47,8 @@ end
 ```
 
 > In Julia, _the last subexpression in a block (`begin`, `let`, `if`, etc.) is the output value_. 
+> 
+> (If you need the plaintext result of `print`, take a look at `PlutoUI.Print`.)
 
 <br >
 
