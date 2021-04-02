@@ -34,14 +34,14 @@ end
 
 ```julia
 begin
-    x = 0.1
+    x = 25.0
     sqrt(x)
 end
 ```
 
 ```julia
 begin
-    x = 0.1
+    y = 0.1
     cos(x), sin(x)
 end
 ```
