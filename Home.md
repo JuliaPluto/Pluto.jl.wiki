@@ -7,6 +7,7 @@ Welcome to the Pluto.jl FAQ!
 - [💡 Choosing Pluto.jl](https://github.com/fonsp/Pluto.jl/wiki/%F0%9F%92%A1-Choosing-Pluto.jl)
 - [💻 UI](https://github.com/fonsp/Pluto.jl/wiki/%F0%9F%92%BB--UI)
 - [⚡ Writing and running code](https://github.com/fonsp/Pluto.jl/wiki/%E2%9A%A1-Writing-and-running-code)
+- [🎁 Package management](https://github.com/fonsp/Pluto.jl/wiki/%F0%9F%8E%81-Package-management)
 - [🚀 Helping with Development](https://github.com/fonsp/Pluto.jl/blob/master/CONTRIBUTING.md)
 - [🔎 Basic Commands in Pluto](https://github.com/fonsp/Pluto.jl/wiki/%F0%9F%94%8E-Basic-Commands-in-Pluto)
 
