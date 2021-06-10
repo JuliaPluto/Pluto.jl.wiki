@@ -4,7 +4,7 @@ Pluto has a _built-in_ package manager, which means:
 1. 🎈 Packages are **automatically installed** when you use `import` or `using`.
 2. 🎈 Your package environment is **stored inside the notebook file**. When someone else opens your notebook with Pluto, the exact same package environment will be used, and packages will work on their computer.
 
-> These two features are designed to make it easy to write and share **reproducible notebooks**.
+> 🙋 These two features are designed to make it easy to write and share **reproducible notebooks**.
 
 <br>
 <br>
@@ -15,7 +15,7 @@ Pluto has a _built-in_ package manager, which means:
 
 # Basic usage
 
-### Installing and using packages
+## Installing and using packages
 
 Pluto will automatically install or remove packages while you work on your notebook. When you import a new package, Pluto will install it:
 
@@ -26,22 +26,28 @@ Pluto will automatically install or remove packages while you work on your noteb
 
 > 🙋 Most packages will write _installation instructions_ in their documentation: like "Run `julia> ] install Example` to install `Example`". If you are using Pluto, you can skip these instructions, and import the package directly, using `import Example` or `using Example`.
 
-#### Install progress
+#### Logs
 
 Installing packages can take some time, especially when starting Julia for the first time. Click on the status mark next to a package to view the installation progress. You can click on the <img src="https://cdn.jsdelivr.net/gh/ionic-team/ionicons@5.5.1/src/svg/document-text-outline.svg" alt="📄" width=17px> icon to view the logs.
 
 <img width="541" src="https://media.giphy.com/media/EMv3miTVQPsVspplgY/giphy.gif">
 
 
+<br>
+<br>
 
-### Removing packages
+
+## Removing packages
 
 When you delete the code that imports a package, it will be uninstalled from the package environment. It is _recommended_ to restart the notebook process afterwards to get a fresh start.
 
 <img width="541" src="https://media.giphy.com/media/dIFYIHZ2zBFrFDCodM/giphy.gif">
 
+<br>
+<br>
 
-#### Updating packages
+
+## Updating packages
 
 You can search for and install any available updates by clicking on the <img src="https://cdn.jsdelivr.net/gh/ionic-team/ionicons@5.5.1/src/svg/arrow-up-circle-outline.svg" alt="📄" width=17px> icon. A backup of your notebook file will be created in the same folder as your notebook, in case the new versions do not work as expected.
 
@@ -63,14 +69,19 @@ You can search for and install any available updates by clicking on the <img src
 - Across Julia versions
 - We use Pkg
 
-# Advanced: set up an environment manually
+# Advanced: set up an environment with `Pkg.activate`
 
 Pluto's package manager is enabled for all users, for ease of use and to promote reproducibility in scientific computing. There is no option to disable the behaviour _globally_. Instead, Pluto detects notebooks that use `Pkg` to set up an environment, and reverts back to the old behaviour for those notebooks.
 
-**Any notebook that calls [`Pkg.activate`](https://pkgdocs.julialang.org/v1/api/#Pkg.activate) will not use Pluto's package management.**
+<br>
 
 
-### Pattern: The "global environment"
+**Any notebook that calls [`Pkg.activate`](https://pkgdocs.julialang.org/v1/api/#Pkg.activate) will not use Pluto's package management,** and run in 'backwards compatibility mode'.
+
+<br>
+<br>
+
+## Pattern: The "global environment"
 If you do not intend on sharing a notebook file and you want to use your global package environment (called `(v1.6)` or similar, the one you get when you launch the Julia REPL), then you can call `Pkg.activate()` without any arguments.
 
 > 🙋 If you are developing a package, then activating your global environment is an easy way to test your local version in Pluto.
@@ -92,7 +103,10 @@ end
 This will 1) activate a temporary environment using `Pkg.activate`, 2) add the required packages, 3) import them with `using`. When running this in Pluto (try it out!), you will notice that the status marks next to packages disappear, and Pluto is running in 'backwards compatibility mode'.
 
 
-### Pattern: The "Pkg cell"
+<br>
+<br>
+
+## Pattern: The "Pkg cell"
 When adding packages, Pluto's default package management will always install the latest version from the registry. If you need to install a specific version or branch of a package, or a package is not registered, you can use a "Pkg cell".
 
 A common pattern is a so-called "Pkg cell", placed at the top of a notebook:
@@ -117,15 +131,6 @@ Placing all code in a single `begin` block ensures that the lines will run in th
 > 🙋 You can use [this helper tool](https://fonsp.com/article-test-3/pkghelper.html) to generate a "Pkg cell" automatically!
 
 
-### More syntax
-
-You can use `import` and `using`, or variants such as
-
-<img width="541" alt="using Plots, PlutoUI; using Flux.Optimise: update!" src="https://user-images.githubusercontent.com/6933510/121580172-ba6cdb00-ca2c-11eb-9de8-25dd668b1468.png">
-
-
-
-
 
 
 
@@ -135,6 +140,19 @@ You can use `import` and `using`, or variants such as
 
 
 <br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+# Advanced: edit the 
+
+
 <br>
 <br>
 <br>
@@ -161,8 +179,11 @@ using Flux.Optimise: update!
 
 
 
-To remove a package, 
+### More syntax
+
+You can use `import` and `using`, or variants such as
+
+<img width="541" alt="using Plots, PlutoUI; using Flux.Optimise: update!" src="https://user-images.githubusercontent.com/6933510/121580172-ba6cdb00-ca2c-11eb-9de8-25dd668b1468.png">
 
 
 
-# 
