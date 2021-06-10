@@ -66,52 +66,37 @@ You can search for and install any available updates by clicking on the <img src
 
 ### Based on Pkg
 
-Pluto's package management is a wrapper around [Pkg](), Julia's 
+Pluto's package management is a wrapper around [Pkg.jl](https://pkgdocs.julialang.org/v1/), Julia's built-in package manager. Packages are installed from the [General registry](https://github.com/JuliaRegistries/General). 
+
+> 🙋 You can discover all available packages on [juliahub.com](https://juliahub.com/ui/Home).
 
 ### Notebook file
 
-Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`.
+Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`: [`fonsp / Pluto file format demo.jl`](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7).
 
-```julia
-...
+> 🙋 We encourage you to open Pluto, import some packages and look at the file!
 
-# ╔═╡ 00000000-0000-0000-0000-000000000001
-PLUTO_PROJECT_TOML_CONTENTS = """
-[deps]
-HypertextLiteral = "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2"
-PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
+### Compatibility across Pluto versions
 
-[compat]
-HypertextLiteral = "~0.7.0"
-PlutoUI = "~0.7.9"
-"""
+When opening an old Pluto notebook that does not have embedded project files, Pluto will generate them as if you typed those imports for the first time. If a call to `Pkg.activate` is made, the notebook will run in 'backwards compatibility mode', using the same environment and behaviour as old Pluto versions.
 
-# ╔═╡ 00000000-0000-0000-0000-000000000002
-PLUTO_MANIFEST_TOML_CONTENTS = """
-# This file is machine-generated - editing it directly is not advised
+### Compatibility across Julia versions
 
-[[Base64]]
-uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+The `Manifest.toml` is designed to be (generally) _backwards compatible_: you can upgrade Julia and use an old manifest. However, the `Manifest.toml` is now always _backwards compatible_: a manifest generated generated with a newer version of Julia might not run on older versions. 
 
-[[Dates]]
-deps = ["Printf"]
-uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Pluto will always try to load the embedded manifest, and if it fails, it will _discard the manifest_ (leaving only `Project.toml`) and try again. This is one reason why Pluto automatically adds `[compat]` ranges for each package in the `Project.toml`.
 
-...
-```
-([see original](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7))
-
-We encourage you to open Pluto, import some packages and look at the file!
-
-- Converting old notebooks
-- Across Julia versions
-- We use Pkg
-
-
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 # Advanced: set up an environment with `Pkg.activate`
 
-Pluto's package manager is enabled for all users, for ease of use and to promote reproducibility in scientific computing. There is no option to disable the behaviour _globally_. Instead, Pluto detects notebooks that use `Pkg` to set up an environment, and reverts back to the old behaviour for those notebooks.
+Pluto's package manager is enabled for all users, for ease of use and to promote reproducibility in scientific computing. There is no option to disable the behaviour _globally_. Instead, Pluto detects notebooks that use `Pkg` to set up an environment explicitly, and reverts back to the old behaviour for those notebooks.
 
 <br>
 
@@ -190,7 +175,24 @@ Placing all code in a single `begin` block ensures that the lines will run in th
 <br>
 
 
-# Advanced: edit the 
+# Advanced: edit the notebook environment
+
+Pluto.jl includes a helper function `Pluto.activate_notebook_environment` that activates a notebook Pkg environment in the REPL:
+
+```julia
+julia> import Pluto
+
+julia> Pluto.activate_notebook_environment("~/Documents/hello.jl")
+
+julia> ]
+
+(hello.jl) > status
+```
+
+After activating a notebook environment, you can use the [Pkg REPL](https://pkgdocs.julialang.org/v1/repl/) to view or modify the embedded environment. Changes from either side are synchronised (i.e. Pkg REPL changes are written to the notebook, editing the notebook updates the Pkg REPL env). Watch the demo video:
+
+https://user-images.githubusercontent.com/6933510/111483040-b9c9ee80-8734-11eb-97bc-f51703fc57cc.mov
+
 
 
 <br>
@@ -221,9 +223,37 @@ using Flux.Optimise: update!
 
 ### More syntax
 
-You can use `import` and `using`, or variants such as
+You can use `import` and `using`, or [variants](https://docs.julialang.org/en/v1/manual/modules/#Standalone-using-and-import) such as
 
 <img width="541" alt="using Plots, PlutoUI; using Flux.Optimise: update!" src="https://user-images.githubusercontent.com/6933510/121580172-ba6cdb00-ca2c-11eb-9de8-25dd668b1468.png">
 
 
 
+
+```julia
+...
+
+# ╔═╡ 00000000-0000-0000-0000-000000000001
+PLUTO_PROJECT_TOML_CONTENTS = """
+[deps]
+HypertextLiteral = "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2"
+PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
+
+[compat]
+HypertextLiteral = "~0.7.0"
+PlutoUI = "~0.7.9"
+"""
+
+# ╔═╡ 00000000-0000-0000-0000-000000000002
+PLUTO_MANIFEST_TOML_CONTENTS = """
+# This file is machine-generated - editing it directly is not advised
+
+[[Base64]]
+uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+
+[[Dates]]
+deps = ["Printf"]
+uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
+
+...
+```
