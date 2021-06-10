@@ -62,12 +62,52 @@ You can search for and install any available updates by clicking on the <img src
 <br>
 
 
-# Extra
+# Good to know
 
-- Notebook file
+### Based on Pkg
+
+Pluto's package management is a wrapper around [Pkg](), Julia's 
+
+### Notebook file
+
+Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`.
+
+```julia
+...
+
+# ╔═╡ 00000000-0000-0000-0000-000000000001
+PLUTO_PROJECT_TOML_CONTENTS = """
+[deps]
+HypertextLiteral = "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2"
+PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
+
+[compat]
+HypertextLiteral = "~0.7.0"
+PlutoUI = "~0.7.9"
+"""
+
+# ╔═╡ 00000000-0000-0000-0000-000000000002
+PLUTO_MANIFEST_TOML_CONTENTS = """
+# This file is machine-generated - editing it directly is not advised
+
+[[Base64]]
+uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+
+[[Dates]]
+deps = ["Printf"]
+uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
+
+...
+```
+([see original](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7))
+
+We encourage you to open Pluto, import some packages and look at the file!
+
 - Converting old notebooks
 - Across Julia versions
 - We use Pkg
+
+
 
 # Advanced: set up an environment with `Pkg.activate`
 
