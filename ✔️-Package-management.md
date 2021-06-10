@@ -1,4 +1,4 @@
-# Pluto's built-in package management
+# Pluto's (upcoming) built-in _package management_
 
 Pluto has a _built-in_ package manager, which means:
 1. 🎈 Packages are **automatically installed** when you use `import` or `using`.
@@ -6,15 +6,148 @@ Pluto has a _built-in_ package manager, which means:
 
 > These two features are designed to make it easy to write and share **reproducible notebooks**.
 
-## Basic usage
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Basic usage
 
 ### Installing and using packages
 
 Pluto will automatically install or remove packages while you work on your notebook. When you import a new package, Pluto will install it:
 
-<img width="461" alt="Schermafbeelding 2021-06-10 om 20 26 10" src="https://user-images.githubusercontent.com/6933510/121577729-1d10a780-ca2a-11eb-884d-34a9e132572b.png">
+<img width="541" alt="Schermafbeelding 2021-06-10 om 20 35 52" src="https://user-images.githubusercontent.com/6933510/121580636-45e66c00-ca2d-11eb-97e2-351068d58057.png">
+
+
+
+
+> 🙋 Most packages will write _installation instructions_ in their documentation: like "Run `julia> ] install Example` to install `Example`". If you are using Pluto, you can skip these instructions, and import the package directly, using `import Example` or `using Example`.
+
+#### Install progress
+
+Installing packages can take some time, especially when starting Julia for the first time. Click on the status mark next to a package to view the installation progress. You can click on the <img src="https://cdn.jsdelivr.net/gh/ionic-team/ionicons@5.5.1/src/svg/document-text-outline.svg" alt="📄" width=17px> icon to view the logs.
+
+<img width="541" src="https://media.giphy.com/media/EMv3miTVQPsVspplgY/giphy.gif">
+
+
+
+### Removing packages
+
+When you delete the code that imports a package, it will be uninstalled from the package environment. It is _recommended_ to restart the notebook process afterwards to get a fresh start.
+
+<img width="541" src="https://media.giphy.com/media/dIFYIHZ2zBFrFDCodM/giphy.gif">
+
+
+#### Updating packages
+
+You can search for and install any available updates by clicking on the <img src="https://cdn.jsdelivr.net/gh/ionic-team/ionicons@5.5.1/src/svg/arrow-up-circle-outline.svg" alt="📄" width=17px> icon. A backup of your notebook file will be created in the same folder as your notebook, in case the new versions do not work as expected.
+
+<img width="541" alt="Update button" src="https://user-images.githubusercontent.com/6933510/121583646-d1adc780-ca30-11eb-9741-fc9529756061.png">
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+# Extra
+
+- Notebook file
+- Converting old notebooks
+- Across Julia versions
+- We use Pkg
+
+# Advanced: set up an environment manually
+
+Pluto's package manager is enabled for all users, for ease of use and to promote reproducibility in scientific computing. There is no option to disable the behaviour _globally_. Instead, Pluto detects notebooks that use `Pkg` to set up an environment, and reverts back to the old behaviour for those notebooks.
+
+**Any notebook that calls [`Pkg.activate`](https://pkgdocs.julialang.org/v1/api/#Pkg.activate) will not use Pluto's package management.**
+
+
+### Pattern: The "global environment"
+If you do not intend on sharing a notebook file and you want to use your global package environment (called `(v1.6)` or similar, the one you get when you launch the Julia REPL), then you can call `Pkg.activate()` without any arguments.
+
+> 🙋 If you are developing a package, then activating your global environment is an easy way to test your local version in Pluto.
+
+This "global environment" pattern can be placed at the top of a notebook:
+
+```julia
+begin
+    import Pkg
+    # careful: this is _not_ a reproducible environment
+    # activate the global environment
+    Pkg.activate()
+
+    using Plots, PlutoUI, LinearAlgeabra
+end
+```
+
+
+This will 1) activate a temporary environment using `Pkg.activate`, 2) add the required packages, 3) import them with `using`. When running this in Pluto (try it out!), you will notice that the status marks next to packages disappear, and Pluto is running in 'backwards compatibility mode'.
+
+
+### Pattern: The "Pkg cell"
+When adding packages, Pluto's default package management will always install the latest version from the registry. If you need to install a specific version or branch of a package, or a package is not registered, you can use a "Pkg cell".
+
+A common pattern is a so-called "Pkg cell", placed at the top of a notebook:
+
+```julia
+begin
+    import Pkg
+    # activate a temporary environment
+    Pkg.activate(mktempdir())
+    Pkg.add([
+        Pkg.PackageSpec(name="Plots", version="1"),
+        Pkg.PackageSpec(name="PlutoUI", version="0.7"),
+    ])
+    using Plots, PlutoUI, LinearAlgebra
+end
+```
+
+This will 1) activate a temporary environment using `Pkg.activate`, 2) add the required packages, 3) import them with `using`. When running this in Pluto (try it out!), you will notice that the status marks next to packages disappear, and Pluto is running in 'backwards compatibility mode'.
+
+Placing all code in a single `begin` block ensures that the lines will run in the correct order.
+
+> 🙋 You can use [this helper tool](https://fonsp.com/article-test-3/pkghelper.html) to generate a "Pkg cell" automatically!
+
+
+### More syntax
 
 You can use `import` and `using`, or variants such as
+
+<img width="541" alt="using Plots, PlutoUI; using Flux.Optimise: update!" src="https://user-images.githubusercontent.com/6933510/121580172-ba6cdb00-ca2c-11eb-9de8-25dd668b1468.png">
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# MISC
+
+The packages will be installed when you run the cell:
+
+
 ```julia
 # import two packages at once
 using Plots, PlutoUI
@@ -22,7 +155,11 @@ using Plots, PlutoUI
 using Flux.Optimise: update!
 ```
 
-> 🙋 Most packages will write _installation instructions_ in their documentation: like "Run `julia> ] install Example` to install `Example`". If you are using Pluto, you can skip these instructions, and import the package directly, using `import Example` or `using Example`.
+<img width="541" alt="using Plots, PlutoUI; using Flux.Optimise: update!" src="https://user-images.githubusercontent.com/6933510/121580172-ba6cdb00-ca2c-11eb-9de8-25dd668b1468.png">
+
+<img width="541" alt="installing GIF" src="https://user-images.githubusercontent.com/6933510/121580150-b6d95400-ca2c-11eb-825a-bbe081f912a6.gif">
+
+
 
 To remove a package, 
 
