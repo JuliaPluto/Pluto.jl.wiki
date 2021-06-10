@@ -10,8 +10,6 @@ Pluto has a _built-in_ package manager, which means:
 <br>
 <br>
 <br>
-<br>
-<br>
 
 # Basic usage
 
