@@ -67,6 +67,8 @@ Pluto's package management is a wrapper around [Pkg.jl](https://pkgdocs.julialan
 
 > 🙋 You can discover all available packages on [juliahub.com](https://juliahub.com/ui/Home).
 
+Pkg supports additional private or public registries, which can be added in the Julia REPL with `] registry add https://github.com/myuser/MyRegistry.git`. The simplest way to create your own Pkg registry is [LocalRegistry.jl](https://github.com/GunnarFarneback/LocalRegistry.jl).
+
 ### Notebook file
 
 Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`: [`fonsp / Pluto file format demo.jl`](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7).
