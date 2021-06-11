@@ -79,7 +79,7 @@ When opening an old Pluto notebook that does not have embedded project files, Pl
 
 ### Compatibility across Julia versions
 
-The `Manifest.toml` is designed to be (generally) _forwards compatible_: you can upgrade Julia and use an old manifest. However, the `Manifest.toml` is now always _backwards compatible_: a manifest generated generated with a newer version of Julia might not run on older versions. 
+The `Manifest.toml` is designed to be (generally) _forwards compatible_: you can upgrade Julia and use an old manifest. However, the `Manifest.toml` is not always _backwards compatible_: a manifest generated generated with a newer version of Julia might not run on older versions. 
 
 Pluto will always try to load the embedded manifest, and if it fails, it will _discard the manifest_ (leaving only `Project.toml`) and try again. This is one reason why Pluto automatically adds `[compat]` ranges for each package in the `Project.toml`.
 
