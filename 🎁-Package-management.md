@@ -97,7 +97,7 @@ Pluto will always try to load the embedded manifest, and if it fails, it will _d
 
 Pluto's package manager is enabled for all users, for ease of use and to promote reproducibility in scientific computing. There is no option to disable the behaviour _globally_ (for your entire Pluto session). Instead, Pluto will detect notebooks that use `Pkg.activate` to set up an environment explicitly, and uses the old behaviour for those notebooks.
 
-The philosophy here is that we need to make reproducible package environments the default for everyone, without having to do anything. This takes priority over other use cases, and hence _not_ using the built-in package manager requires some extra work.
+The philosophy here is that everyone should have a reproducible package environments **by default**, without having to do anything. This takes priority over other use cases, and hence _not_ using the built-in package manager requires some extra work.
 
 <br>
 
