@@ -85,6 +85,14 @@ The `Manifest.toml` is designed to be (generally) _forwards compatible_: you can
 
 Pluto will always try to load the embedded manifest, and if it fails, it will _discard the manifest_ (leaving only `Project.toml`) and try again. This is one reason why Pluto automatically adds `[compat]` ranges for each package in the `Project.toml`.
 
+### Package installs are shared between environments
+
+In Julia, packages are always installed globally, while _environments_ (including notebooks) only store **version information**, not the package code itself. This means that multiple notebooks that use the same version of `Plots` will not lead to more disk usage. (This is different from `venv` in Python/pip, or `node_modules` in NodeJS/npm, where every environment contains copies of package code by default.) Julia's package manager is designed to work well with many package environments on the same computer.
+
+Of course, if different notebooks use different version of the same package, and you work on both in parallel, then files for both versions will exist on your computer. A small price to pay for simpler reproducibility!
+
+In Julia 1.5 and 1.6, you can clean up package files that have not been used in a while using `import Pkg; Pkg.gc()`. In Julia 1.7 and up, this will be done [automatically](https://github.com/JuliaLang/Pkg.jl/pull/2567).
+
 <br>
 <br>
 <br>
