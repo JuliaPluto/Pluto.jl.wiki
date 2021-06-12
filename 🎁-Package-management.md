@@ -67,8 +67,6 @@ Pluto's package management is a wrapper around [Pkg.jl](https://pkgdocs.julialan
 
 > 🙋 You can discover all available packages on [juliahub.com](https://juliahub.com/ui/Home).
 
-Pkg supports additional private or public registries, which can be added in the Julia REPL with `] registry add https://github.com/myuser/MyRegistry.git`. The simplest way to create your own Pkg registry is [LocalRegistry.jl](https://github.com/GunnarFarneback/LocalRegistry.jl).
-
 ### Notebook file
 
 Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`: [`fonsp / Pluto file format demo.jl`](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7).
@@ -92,6 +90,10 @@ In Julia, packages are always installed globally, while _environments_ (includin
 Of course, if different notebooks use different version of the same package, and you work on both in parallel, then files for both versions will exist on your computer. A small price to pay for simpler reproducibility!
 
 In Julia 1.5 and 1.6, you can clean up package files that have not been used in a while using `import Pkg; Pkg.gc()`. In Julia 1.7 and up, this will be done [automatically](https://github.com/JuliaLang/Pkg.jl/pull/2567).
+
+### Custom registries
+
+Pkg.jl supports additional private or public registries, which can be added in the Julia REPL with `] registry add https://github.com/myuser/MyRegistry.git`, and this is also supported by Pluto's package managemer. However, not that registries are not stored in the `Project.toml`/`Manifest.toml` files, which means that other people can only open your notebook if they added the custom registry before doing so. Alternatively, you can use a "Pkg cell" (more on this later) where you add the registry before adding packages.
 
 <br>
 <br>
