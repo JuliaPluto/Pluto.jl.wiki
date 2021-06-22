@@ -144,6 +144,42 @@ When running this in Pluto (try it out!), you will notice that the status marks 
 <br>
 <br>
 
+## Pattern: The "shared environment"
+If you have multiple notebooks in a repository and you want to use share a Pkg environment between them, then you can call `Pkg.activate(path_to_environment)`. You can use `@__DIR__` to get the path of the notebook's folder, and `joinpath(@__DIR__, "..")` to get its parent, `joinpath(@__DIR__, "..", "..")` for the parent's parent, etc.
+
+For example, if your project looks like this:
+
+```
+my_project/
+    data/
+        ...
+    notebooks/
+        Interesting analysis.jl
+        ...
+    Project.toml
+    Manifest.toml
+    ...
+```
+
+then the "shared environment" pattern can be placed at the top of a notebook:
+
+```julia
+begin
+    import Pkg
+    # activate the shared project environment
+    Pkg.activate(joinpath(@__DIR__, ".."))
+
+    using Plots, PlutoUI, LinearAlgeabra
+end
+```
+
+
+When running this in Pluto, you will notice that the status marks next to packages disappear, and Pluto is running in 'backwards compatibility mode'. Packages will no longer be installed or removed automatically, you have to use the Pkg REPL to do this yourself.
+
+
+<br>
+<br>
+
 ## Pattern: The "Pkg cell"
 When adding packages, Pluto's default package management will always install the latest version from the registry. If you need to install a specific version or branch of a package, or a package is not registered, you can use a "Pkg cell".
 
