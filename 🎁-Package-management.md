@@ -73,6 +73,10 @@ Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the 
 
 > 🙋 We encourage you to open Pluto, import some packages and look at the file!
 
+### Fully reproducible environments
+
+When someone else opens your notebook for the first time, Pluto will install all required packages based on the information in the `Manifest.toml` file. This means that the exact same versions of all packages you used in creating the notebook will be installed, ensuring your work is fully reproducible when shared with others.
+
 ### Compatibility across Pluto versions
 
 When opening an old Pluto notebook that does not have embedded project files, Pluto will generate them as if you typed those imports for the first time. If a call to `Pkg.activate` is made, the notebook will run in 'backwards compatibility mode', using the same environment and behaviour as old Pluto versions.
