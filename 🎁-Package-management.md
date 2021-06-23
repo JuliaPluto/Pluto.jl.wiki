@@ -69,13 +69,13 @@ Pluto's package management is a wrapper around [Pkg.jl](https://pkgdocs.julialan
 
 ### Notebook file
 
-Pluto stores the contents of `Project.toml` and `Manifest.toml` directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`: [`fonsp / Pluto file format demo.jl`](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7).
+Pluto stores the contents of [`Project.toml` and `Manifest.toml`](https://pkgdocs.julialang.org/v1/toml-files/) directly in the notebook file. For forwards-backwards compatibility, this is done using two extra "cells" at the bottom of the file, containing the two files as string literals. For example, here is a notebook that imports `HypertextLiteral` and `PlutoUI`: [`fonsp/Pluto file format demo.jl`](https://gist.github.com/fonsp/44e72741cefb6041506cb8c7040db1a7).
 
 > 🙋 We encourage you to open Pluto, import some packages and look at the file!
 
 ### Fully reproducible environments
 
-When someone else opens your notebook for the first time, Pluto will install all required packages based on the information in the `Manifest.toml` file. This means that the exact same versions of all packages you used in creating the notebook will be installed, ensuring your work is fully reproducible when shared with others.
+When someone else opens your notebook for the first time, Pluto will install all required packages based on the information in the [`Manifest.toml`](https://pkgdocs.julialang.org/v1/toml-files/#Manifest.toml) file. This means that the exact same versions of all packages you used in the notebook will be installed, ensuring your work is fully reproducible when shared with others.
 
 ### Compatibility across Pluto versions
 
