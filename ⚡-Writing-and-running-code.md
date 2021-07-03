@@ -98,3 +98,6 @@ How can I load `startup.jl`?
 > We want your notebooks to be reproducible, so our suggested method is that you copy and paste your personal setup script into a `begin ... end` block inside your notebook. This avoids implicit dependencies of your notebook. Alternatively, you could write `include("path/to/startup.jl")`, but this will only work on your computer.
 
 <br >
+
+How can I load a notebook upon launching Pluto?
+> You can pass the `notebook` keyword argument to `Pluto.run`, e.g. `Pluto.run(notebook="/path/to/notebook.jl")`.
