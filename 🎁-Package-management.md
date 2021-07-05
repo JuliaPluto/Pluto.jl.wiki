@@ -1,6 +1,6 @@
 # Pluto's (upcoming) built-in _package management_
 
-Pluto has a _built-in_ package manager, which means:
+Starting with version 0.15, Pluto has a _built-in_ package manager, which means:
 1. 🎈 Packages are **automatically installed** when you use `import` or `using`.
 2. 🎈 Your package environment is **stored inside the notebook file**. When someone else opens your notebook with Pluto, the exact same package environment will be used, and packages will work on their computer.
 
