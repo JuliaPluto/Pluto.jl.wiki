@@ -1,4 +1,4 @@
-# Pluto's (upcoming) built-in _package management_
+# Pluto's built-in _package management_
 
 Starting with version 0.15, Pluto has a _built-in_ package manager, which means:
 1. 🎈 Packages are **automatically installed** when you use `import` or `using`.
