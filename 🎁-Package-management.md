@@ -149,7 +149,9 @@ When running this in Pluto (try it out!), you will notice that the status marks 
 <br>
 
 ## Pattern: The "shared environment"
-If you have multiple notebooks in a repository and you want to use share a Pkg environment between them, then you can call `Pkg.activate(path_to_environment)`. You can use `@__DIR__` to get the path of the notebook's folder, and `joinpath(@__DIR__, "..")` to get its parent, `joinpath(@__DIR__, "..", "..")` for the parent's parent, etc.
+If you have multiple notebooks in a repository and you want to use share a Pkg environment between them, then you can call `Pkg.activate(path_to_environment)`. You can use `@__DIR__` to get the path of the notebook's folder, and `joinpath(@__DIR__, "..")` to get its parent, `joinpath(@__DIR__, "..", "..")` for the parent's parent, etc. 
+
+The function `Base.current_project()` can be used to **automatically** find the closest parent directory that contains a `Project.toml`, in most cases this is what you want.
 
 For example, if your project looks like this:
 
@@ -171,7 +173,7 @@ then the "shared environment" pattern can be placed at the top of a notebook:
 begin
     import Pkg
     # activate the shared project environment
-    Pkg.activate(joinpath(@__DIR__, ".."))
+    Pkg.activate(Base.current_project())
 
     using Plots, PlutoUI, LinearAlgeabra
 end
