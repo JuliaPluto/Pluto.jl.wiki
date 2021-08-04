@@ -141,7 +141,7 @@ begin
     # activate the global environment
     Pkg.activate()
 
-    using Plots, PlutoUI, LinearAlgeabra
+    using Plots, PlutoUI, LinearAlgebra
 end
 ```
 
@@ -179,7 +179,7 @@ begin
     # activate the shared project environment
     Pkg.activate(Base.current_project())
 
-    using Plots, PlutoUI, LinearAlgeabra
+    using Plots, PlutoUI, LinearAlgebra
 end
 ```
 
