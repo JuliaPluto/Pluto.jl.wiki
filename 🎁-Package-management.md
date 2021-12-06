@@ -178,6 +178,8 @@ begin
     import Pkg
     # activate the shared project environment
     Pkg.activate(Base.current_project())
+    # instantiate, i.e. make sure that all packages are downloaded
+    Pkg.instantiate()
 
     using Plots, PlutoUI, LinearAlgebra
 end
