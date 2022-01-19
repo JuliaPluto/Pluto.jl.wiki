@@ -177,7 +177,7 @@ then the "shared environment" pattern can be placed at the top of a notebook:
 begin
     import Pkg
     # activate the shared project environment
-    Pkg.activate(Base.current_project())
+    Pkg.activate(Base.active_project())
     # instantiate, i.e. make sure that all packages are downloaded
     Pkg.instantiate()
 
