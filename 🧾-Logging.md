@@ -21,7 +21,7 @@ If a package logs warnings or info messages that you want to hide (especially in
 
 Pluto supports an integration with the [ProgressLogging.jl](https://github.com/JuliaLogging/ProgressLogging.jl) package which can be used to display a progress bar in the log message area:
 
-https://zulip-uploads.s3.amazonaws.com/7178/GLcxGI5-KFAtDbIDZZQzT8JG/logs-demo-1.gif?AWSAccessKeyId=AKIAIEVMBCAT2WD3M5KQ&Signature=EzNlDlrKflDbJkjaNZbS%2B6jRT7s%3D&Expires=1651413788
+![logs-demo-1](https://user-images.githubusercontent.com/9824244/166149390-f9fce3a4-3b48-4d77-8b06-546401c0103b.gif)
 
 ## Writing to standard output
 
