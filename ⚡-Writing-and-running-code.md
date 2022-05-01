@@ -101,3 +101,13 @@ How can I load `startup.jl`?
 
 How can I load a notebook upon launching Pluto?
 > You can pass the `notebook` keyword argument to `Pluto.run`, e.g. `Pluto.run(notebook="/path/to/notebook.jl")`.
+
+<br>
+
+How can I use a sysimage inside Pluto?
+
+> `Pluto.run()` takes a keyword argument `sysimage` which can be used to add sysimage used by each notebook. To load the currently loaded sysimage, start pluto using:
+
+```julia
+Pluto.run(sysimage=unsafe_string(Base.JLOptions().image_file))
+```
