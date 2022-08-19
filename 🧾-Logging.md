@@ -4,12 +4,14 @@ Pluto supports showing messages printed with the [standard library Logging modul
 
 ![image](https://user-images.githubusercontent.com/9824244/166148765-d639b659-4e90-4f54-8697-856f24ad4fbc.png)
 
+<!--
 ### Disabling logs for a notebook
 
 A simple way to disable all logs for a notebook is to change the global logger of the Logging module to a [`NullLogger`](https://docs.julialang.org/en/v1/stdlib/Logging/#Logging.NullLogger) which removes all outputs of log messages.
 
 ![image](https://user-images.githubusercontent.com/9824244/166149154-4139a545-8df7-4e2a-9f31-daaa09c1c41d.png)
 
+-->
 
 ### Disabling logs for a cell
 
