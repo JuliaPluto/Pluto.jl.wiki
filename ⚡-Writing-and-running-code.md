@@ -42,7 +42,7 @@ end
 ```julia
 begin
     y = 0.1
-    cos(x), sin(x)
+    cos(y), sin(y)
 end
 ```
 
