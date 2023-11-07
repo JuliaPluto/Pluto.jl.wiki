@@ -25,8 +25,8 @@ end
 ```julia
 begin
     y = 0.1
-    display(cos(x))
-    display(sin(x))
+    display(cos(y))
+    display(sin(y))
 end
 ```
 
